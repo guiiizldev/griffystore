@@ -212,6 +212,16 @@ export function DeviceShowcase({ config }) {
   );
   return (
     <main className="device-showcase">
+      <section className="black-friday-campaign" aria-label="Black Friday Griffy Store">
+        <div className="campaign-tape" aria-hidden="true">BLACK FRIDAY / GRIFFY STORE / BLACK FRIDAY / GRIFFY STORE / BLACK FRIDAY / GRIFFY STORE</div>
+        <div className="container campaign-copy">
+          <span className="campaign-brand">GRIFFY STORE</span>
+          <h2><span>BLACK</span><strong>FRIDAY</strong></h2>
+          <p>Seu proximo iPhone esta aqui.</p>
+          <a href="#aparelhos" className="campaign-link">Ver aparelhos</a>
+        </div>
+        <div className="campaign-tape campaign-tape-bottom" aria-hidden="true">GRIFFY STORE / BLACK FRIDAY / GRIFFY STORE / BLACK FRIDAY / GRIFFY STORE / BLACK FRIDAY</div>
+      </section>
       <section className="showcase-heading">
         <div className="container">
           <div className="showcase-title">
@@ -240,7 +250,7 @@ export function DeviceShowcase({ config }) {
           </div>
         </div>
       </section>
-      <section className="container showcase-content">
+      <section id="aparelhos" className="container showcase-content">
         <div className="showcase-toolbar">
           <label className="showcase-search">
             <Search size={19} />

@@ -1,6 +1,40 @@
 .store-menu-button {
   display: none;
 }
+.black-friday-campaign { display: none; }
+body[data-theme="black-friday"] .black-friday-campaign {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background: #090909;
+  border-bottom: 1px solid #ad8428;
+  padding: 52px 0 56px;
+  text-align: center;
+}
+.campaign-copy { position: relative; z-index: 1; }
+.campaign-brand { color: #e4bd57; font-size: 14px; font-weight: 800; }
+.campaign-copy h2 { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 16px 0; font-size: 76px; line-height: 1; letter-spacing: 0; }
+.campaign-copy h2 span { color: #fff0b3; -webkit-text-stroke: 1px #e7b329; text-shadow: 0 0 16px #bc8d3555; }
+.campaign-copy h2 strong { color: #090909; background: #edbc35; padding: 5px 12px; }
+.campaign-copy p { color: #e5e5e5; font-size: 18px; margin: 14px 0 20px; }
+.campaign-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; color: #edc75f; border-bottom: 1px solid #edc75f; font-size: 15px; font-weight: 700; }
+.campaign-link:focus-visible { outline: 2px solid #fff; outline-offset: 6px; }
+.campaign-tape { position: absolute; top: 7px; left: -2%; width: 104%; height: 26px; line-height: 26px; white-space: nowrap; overflow: hidden; transform: rotate(-1.5deg); background: #e6b631; color: #111; font-size: 14px; font-weight: 900; word-spacing: 8px; }
+.campaign-tape-bottom { top: auto; bottom: 7px; transform: rotate(1.5deg); }
+body[data-theme="black-friday"] .device-showcase { background: #0a0a0a; }
+body[data-theme="black-friday"] .showcase-heading { background: #101010; border-color: #43371e; }
+body[data-theme="black-friday"] .device-card { border-color: #544224; background: #141414; border-radius: 8px; }
+body[data-theme="black-friday"] .device-card:hover { border-color: #e6b631; }
+body[data-theme="black-friday"] .device-price { color: #f0c858; }
+body[data-theme="black-friday"] .device-card-actions .btn.primary { background: #e6b631; color: #101010; }
+body[data-theme="black-friday"] .showcase-kicker { color: #edc75f; }
+#aparelhos { scroll-margin-top: 90px; }
+@media (max-width: 560px) {
+  .campaign-copy h2 { flex-direction: column; gap: 8px; font-size: 52px; }
+  .campaign-copy p { font-size: 16px; }
+  body[data-theme="black-friday"] .black-friday-campaign { padding: 46px 0; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .mobile-admin-link {
   display: none;
 }
