@@ -2,6 +2,23 @@
   display: none;
 }
 .black-friday-campaign { display: none; }
+.black-price-label, .black-price-saving { display: none; }
+body[data-theme="black-friday"] .device-offer-price {
+  border-top: 1px solid #655021;
+  border-bottom: 1px solid #655021;
+  padding: 14px 0;
+  margin: 12px 0 18px;
+  min-height: 138px;
+}
+body[data-theme="black-friday"] .device-offer-price .device-previous-price { color: #c5c2b9; font-size: 14px; }
+body[data-theme="black-friday"] .black-price-label { display: block; color: #e8d6a8; font-size: 12px; margin-top: 4px; }
+body[data-theme="black-friday"] .device-offer-price .device-price { font-size: 30px; font-weight: 900; line-height: 1.25; margin: 4px 0 10px; color: #ffdb70; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+body[data-theme="black-friday"] .black-price-saving { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: #f0dfb1; font-size: 12px; line-height: 1.5; }
+.black-price-saving b { background: #ebbd43; color: #111; padding: 3px 6px; border-radius: 3px; font-size: 12px; }
+@media (max-width: 560px) {
+  body[data-theme="black-friday"] .device-card .device-offer-price .device-price { font-size: 21px; }
+  body[data-theme="black-friday"] .device-card .black-price-saving { font-size: 11px; }
+}
 body[data-theme="black-friday"] .black-friday-campaign {
   display: block;
   position: relative;

@@ -99,6 +99,19 @@ function DevicePhoto({ device }) {
     </div>
   );
 }
+function DevicePrice({ device }) {
+  const cents = Math.round(Number(device.price) * 100);
+  const previous = Math.round(Number(device.previousPrice) * 100);
+  const saving = previous - cents;
+  const discounted = Number.isFinite(saving) && saving > 0 && cents > 0;
+  const percent = discounted ? Math.floor(saving / previous * 100) : 0;
+  return <div className="device-offer-price">
+    <div className="device-previous-price">{discounted ? <del>De {money.format(previous / 100)}</del> : null}</div>
+    <span className="black-price-label">{discounted ? "Por apenas" : "Valor do aparelho"}</span>
+    <strong className="device-price">{money.format(cents / 100)}</strong>
+    {discounted ? <span className="black-price-saving">Economize {money.format(saving / 100)}{percent > 0 ? <b>{percent}% OFF</b> : null}</span> : null}
+  </div>;
+}
 function DeviceDetails({ device, config, close }) {
   const dialog = useRef(null);
   useEffect(() => {
@@ -133,8 +146,7 @@ function DeviceDetails({ device, config, close }) {
         <div className="device-detail-copy">
           <span className="device-condition">{device.condition}</span>
           <h2 id="device-title">{device.model}</h2>
-          {device.previousPrice > device.price ? <del className="device-previous-price">De {money.format(device.previousPrice)}</del> : null}
-          <p className="device-detail-price">{money.format(device.price)}</p>
+          <DevicePrice device={device} />
           <dl>
             {[
               ["Armazenamento", device.storage],
@@ -355,10 +367,7 @@ export function DeviceShowcase({ config }) {
                     {device.storage} <span>/</span>{" "}
                     {device.color || "Cores sob consulta"}
                   </p>
-                  <div className="device-previous-price">{device.previousPrice > device.price ? <del>De {money.format(device.previousPrice)}</del> : null}</div>
-                  <strong className="device-price">
-                    {money.format(device.price)}
-                  </strong>
+                  <DevicePrice device={device} />
                   <div className="device-card-actions">
                     <a
                       className="btn primary"
