@@ -17,6 +17,10 @@ import {
   Pencil,
   Check,
   RefreshCw,
+  Snowflake,
+  Pause,
+  Star,
+  TreePine,
 } from "lucide-react";
 import "./showcase.css";
 
@@ -178,6 +182,7 @@ function DeviceDetails({ device, config, close }) {
   );
 }
 export function DeviceShowcase({ config }) {
+  const [snowPaused, setSnowPaused] = useState(false);
   const [devices, setDevices] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -226,13 +231,20 @@ export function DeviceShowcase({ config }) {
     <main className="device-showcase">
       <section className="christmas-campaign" aria-label="Natal Griffy Store">
         <div className="christmas-campaign-shade" />
+        <div className={`christmas-snow${snowPaused ? " paused" : ""}`} aria-hidden="true">
+          {Array.from({ length: 24 }, (_, index) => <i key={index} style={{ "--snow-x": `${(index * 37 + 5) % 100}%`, "--snow-delay": `${-(index * 1.7)}s`, "--snow-duration": `${8 + index % 7}s`, "--snow-size": `${3 + index % 4}px` }} />)}
+        </div>
+        <div className="christmas-ornaments" aria-hidden="true">
+          {[0, 1, 2, 3].map(index => <span className={`christmas-ornament ornament-${index}`} key={index}><Star size={16} /></span>)}
+        </div>
+        <button type="button" className="christmas-snow-toggle" onClick={() => setSnowPaused(!snowPaused)} aria-pressed={snowPaused} aria-label={snowPaused ? "Ativar neve" : "Pausar neve"} title={snowPaused ? "Ativar neve" : "Pausar neve"}>{snowPaused ? <Snowflake size={18} /> : <Pause size={18} />}</button>
         <div className="container christmas-copy">
           <span className="christmas-kicker">DEZEMBRO NA GRIFFY</span>
           <h2>Natal <span>Griffy Store</span></h2>
           <p>Um presente para estar mais perto.</p>
           <a href="#aparelhos" className="btn primary">Encontrar meu iPhone</a>
         </div>
-        <div className="christmas-ribbon">Lacrados e seminovos <span aria-hidden="true">/</span> Escolha o seu presente</div>
+        <div className="christmas-ribbon"><TreePine size={18} aria-hidden="true" /> Lacrados e seminovos <span aria-hidden="true">/</span> Escolha o seu presente</div>
       </section>
       <section className="black-friday-campaign" aria-label="Black Friday Griffy Store">
         <div className="campaign-tape" aria-hidden="true">BLACK FRIDAY / GRIFFY STORE / BLACK FRIDAY / GRIFFY STORE / BLACK FRIDAY / GRIFFY STORE</div>

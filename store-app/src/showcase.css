@@ -3,6 +3,34 @@
 }
 .black-friday-campaign { display: none; }
 .christmas-campaign { display: none; }
+.christmas-snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.christmas-snow i { position: absolute; top: -10px; left: var(--snow-x); width: var(--snow-size); height: var(--snow-size); border-radius: 50%; background: #fff; opacity: .65; }
+.christmas-copy { position: relative; z-index: 2; }
+.christmas-ornaments { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.christmas-ornament { position: absolute; top: 40px; left: 6%; width: 38px; height: 42px; border: 1px solid #ee8787; border-radius: 50%; background: #a92535; color: #f9dfa1; display: grid; place-items: center; box-shadow: inset -8px -5px 0 #52111c55; }
+.christmas-ornament::before { content: ''; position: absolute; height: 42px; bottom: 100%; left: 50%; border-left: 1px solid #d7b65b; }
+.christmas-ornament::after { content: ''; position: absolute; bottom: calc(100% - 1px); width: 12px; height: 6px; border-radius: 2px 2px 0 0; background: #cdaa51; }
+.ornament-1 { top: 82px; left: 13%; background: #d4ae55; color: #6a251e; border-color: #f2db94; }
+.ornament-1::before { height: 84px; }
+.ornament-2 { left: auto; right: 13%; top: 64px; background: #d4ae55; color: #6a251e; border-color: #f2db94; }
+.ornament-2::before { height: 66px; }
+.ornament-3 { left: auto; right: 6%; top: 24px; }
+.christmas-snow-toggle { position: absolute; right: 12px; bottom: 50px; z-index: 3; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #8a9f8c; border-radius: 5px; color: #fff; background: #10271fe6; cursor: pointer; }
+.christmas-snow-toggle:focus-visible { outline: 2px solid #f2d386; outline-offset: 3px; }
+.christmas-ribbon svg { display: inline-block; vertical-align: middle; margin-right: 8px; color: #f2d386; }
+@keyframes christmas-snowfall { from { transform: translate3d(0,-10px,0); } to { transform: translate3d(18px,420px,0); } }
+@media (prefers-reduced-motion: no-preference) {
+  body[data-theme="natal"] .christmas-snow i { animation: christmas-snowfall var(--snow-duration) var(--snow-delay) linear infinite; }
+  body[data-theme="natal"] .christmas-snow.paused i { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) { .christmas-snow, .christmas-snow-toggle { display: none; } }
+@media (max-width: 560px) {
+  .christmas-ornament { width: 24px; height: 28px; left: 3%; top: 30px; }
+  .christmas-ornament svg { width: 12px; }
+  .ornament-1, .ornament-2 { display: none; }
+  .ornament-3 { left: auto; right: 3%; top: 30px; }
+  .christmas-snow i:nth-child(n+17) { display: none; }
+}
 body[data-theme="natal"] .christmas-campaign {
   display: block; position: relative; isolation: isolate; overflow: hidden;
   background: #12251c url('/store-assets/christmas-campaign.jpg') center 44% / cover;
