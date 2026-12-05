@@ -182,7 +182,7 @@ function DeviceDetails({ device, config, close }) {
   );
 }
 export function DeviceShowcase({ config }) {
-  const [snowPaused, setSnowPaused] = useState(false);
+  const [snowPaused, setSnowPaused] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [devices, setDevices] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -232,7 +232,7 @@ export function DeviceShowcase({ config }) {
       <section className="christmas-campaign" aria-label="Natal Griffy Store">
         <div className="christmas-campaign-shade" />
         <div className={`christmas-snow${snowPaused ? " paused" : ""}`} aria-hidden="true">
-          {Array.from({ length: 24 }, (_, index) => <i key={index} style={{ "--snow-x": `${(index * 37 + 5) % 100}%`, "--snow-delay": `${-(index * 1.7)}s`, "--snow-duration": `${8 + index % 7}s`, "--snow-size": `${3 + index % 4}px` }} />)}
+          {Array.from({ length: 40 }, (_, index) => <i key={index} style={{ "--snow-x": `${(index * 37 + 5) % 100}%`, "--snow-delay": `${-(index * 1.7)}s`, "--snow-duration": `${8 + index % 7}s`, "--snow-size": `${3 + index % 4}px` }} />)}
         </div>
         <div className="christmas-ornaments" aria-hidden="true">
           {[0, 1, 2, 3].map(index => <span className={`christmas-ornament ornament-${index}`} key={index}><Star size={16} /></span>)}

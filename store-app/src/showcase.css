@@ -19,11 +19,9 @@
 .christmas-snow-toggle:focus-visible { outline: 2px solid #f2d386; outline-offset: 3px; }
 .christmas-ribbon svg { display: inline-block; vertical-align: middle; margin-right: 8px; color: #f2d386; }
 @keyframes christmas-snowfall { from { transform: translate3d(0,-10px,0); } to { transform: translate3d(18px,420px,0); } }
-@media (prefers-reduced-motion: no-preference) {
-  body[data-theme="natal"] .christmas-snow i { animation: christmas-snowfall var(--snow-duration) var(--snow-delay) linear infinite; }
-  body[data-theme="natal"] .christmas-snow.paused i { animation-play-state: paused; }
-}
-@media (prefers-reduced-motion: reduce) { .christmas-snow, .christmas-snow-toggle { display: none; } }
+body[data-theme="natal"] .christmas-snow i { animation: christmas-snowfall var(--snow-duration) var(--snow-delay) linear infinite; }
+body[data-theme="natal"] .christmas-snow.paused i { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .christmas-snow.paused { visibility: hidden; } }
 @media (max-width: 560px) {
   .christmas-ornament { width: 24px; height: 28px; left: 3%; top: 30px; }
   .christmas-ornament svg { width: 12px; }
