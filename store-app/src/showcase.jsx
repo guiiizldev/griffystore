@@ -224,6 +224,16 @@ export function DeviceShowcase({ config }) {
   );
   return (
     <main className="device-showcase">
+      <section className="christmas-campaign" aria-label="Natal Griffy Store">
+        <div className="christmas-campaign-shade" />
+        <div className="container christmas-copy">
+          <span className="christmas-kicker">DEZEMBRO NA GRIFFY</span>
+          <h2>Natal <span>Griffy Store</span></h2>
+          <p>Um presente para estar mais perto.</p>
+          <a href="#aparelhos" className="btn primary">Encontrar meu iPhone</a>
+        </div>
+        <div className="christmas-ribbon">Lacrados e seminovos <span aria-hidden="true">/</span> Escolha o seu presente</div>
+      </section>
       <section className="black-friday-campaign" aria-label="Black Friday Griffy Store">
         <div className="campaign-tape" aria-hidden="true">BLACK FRIDAY / GRIFFY STORE / BLACK FRIDAY / GRIFFY STORE / BLACK FRIDAY / GRIFFY STORE</div>
         <div className="container campaign-copy">

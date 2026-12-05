@@ -2,6 +2,45 @@
   display: none;
 }
 .black-friday-campaign { display: none; }
+.christmas-campaign { display: none; }
+body[data-theme="natal"] .christmas-campaign {
+  display: block; position: relative; isolation: isolate; overflow: hidden;
+  background: #12251c url('/store-assets/christmas-campaign.jpg') center 44% / cover;
+  border-bottom: 1px solid #b79950;
+}
+.christmas-campaign-shade { position: absolute; inset: 0; z-index: -1; background: #03150cd9; }
+.christmas-copy { padding-block: 42px 36px; text-align: center; }
+.christmas-kicker { color: #edce83; font-size: 13px; font-weight: 700; }
+.christmas-copy h2 { font-size: 52px; line-height: 1.12; letter-spacing: 0; margin: 14px 0; color: #fff; }
+.christmas-copy h2 span { color: #f2d386; }
+.christmas-copy p { color: #f1f1ed; font-size: 18px; margin: 0 0 22px; }
+.christmas-copy .btn.primary { background: #b52d37; color: #fff; border: 1px solid #e66b70; min-height: 46px; border-radius: 5px; }
+.christmas-copy .btn.primary:hover { background: #ce3944; }
+.christmas-ribbon { position: relative; background: #7e202a; color: #fff; padding: 10px 16px; text-align: center; font-size: 13px; line-height: 1.5; border-top: 1px solid #c36d63; }
+.christmas-ribbon span { padding-inline: 10px; color: #e7c674; }
+body[data-theme="natal"] .site-header { border-bottom-color: #48604b; }
+body[data-theme="natal"] .device-showcase { background: #0c1612; }
+body[data-theme="natal"] .showcase-heading { background: #12231b; border-color: #365140; }
+body[data-theme="natal"] .device-card { background: #111d17; border-color: #45543c; border-radius: 8px; }
+body[data-theme="natal"] .device-card:hover { border-color: #dfbd68; }
+body[data-theme="natal"] .showcase-kicker { color: #edce83; }
+body[data-theme="natal"] .device-offer-price { border-top: 1px solid #48604b; border-bottom: 1px solid #48604b; padding: 14px 0; margin: 12px 0 18px; min-height: 138px; }
+body[data-theme="natal"] .device-offer-price .device-previous-price { color: #c4cec7; font-size: 14px; }
+body[data-theme="natal"] .black-price-label { display: block; color: #dce6dc; font-size: 12px; margin-top: 4px; }
+body[data-theme="natal"] .device-offer-price .device-price { color: #f2d386; font-size: 30px; font-weight: 900; line-height: 1.25; margin: 4px 0 10px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+body[data-theme="natal"] .black-price-saving { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 12px; color: #dce6dc; line-height: 1.5; }
+body[data-theme="natal"] .black-price-saving b { background: #8d2830; color: #fff; border: 1px solid #c76b6c; }
+body[data-theme="natal"] .device-card-actions .btn.primary { background: #e1bf6e; color: #152017; }
+body[data-theme="natal"] .device-dialog { background: #111d17; }
+@media (max-width: 560px) {
+  .christmas-copy { padding-block: 34px 28px; }
+  .christmas-copy h2 { font-size: 38px; }
+  .christmas-copy h2 span { display: block; }
+  .christmas-copy p { font-size: 16px; }
+  .christmas-ribbon { font-size: 12px; }
+  body[data-theme="natal"] .device-card .device-offer-price .device-price { font-size: 21px; }
+  body[data-theme="natal"] .device-card .black-price-saving { font-size: 11px; }
+}
 .black-price-label, .black-price-saving { display: none; }
 body[data-theme="black-friday"] .device-offer-price {
   border-top: 1px solid #655021;
